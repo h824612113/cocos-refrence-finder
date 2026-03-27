@@ -1,0 +1,87 @@
+{
+  "package_version": 2,
+  "name": "cocos-reference-finder",
+  "version": "0.1.0",
+  "description": "Project-wide asset reference finder for Cocos Creator 3.x.",
+  "main": "src/main/index.js",
+  "panels": {
+    "default": {
+      "title": "Reference Finder",
+      "type": "dockable",
+      "main": "src/panels/default/index.js",
+      "size": {
+        "min-width": 780,
+        "min-height": 520,
+        "width": 1100,
+        "height": 720
+      }
+    }
+  },
+  "contributions": {
+    "menu": [
+      {
+        "path": "i18n:menu.extension/Reference Finder",
+        "label": "Open",
+        "message": "open-panel"
+      },
+      {
+        "path": "i18n:menu.extension/Reference Finder",
+        "label": "Find Selected",
+        "message": "find-selected"
+      },
+      {
+        "path": "i18n:menu.extension/Reference Finder",
+        "label": "Refresh Index",
+        "message": "refresh-index"
+      }
+    ],
+    "messages": {
+      "open-panel": {
+        "methods": [
+          "openPanel"
+        ]
+      },
+      "find-selected": {
+        "methods": [
+          "findSelected"
+        ]
+      },
+      "refresh-index": {
+        "methods": [
+          "refreshIndex"
+        ]
+      },
+      "reveal-entry": {
+        "methods": [
+          "revealEntry"
+        ]
+      },
+      "get-panel-state": {
+        "methods": [
+          "getPanelState"
+        ]
+      },
+      "set-mode": {
+        "methods": [
+          "setMode"
+        ]
+      }
+    },
+    "assets": {
+      "menu": {
+        "methods": "./src/main/assets-menu.js",
+        "assetMenu": "onAssetMenu",
+        "dbMenu": "onDBMenu",
+        "panelMenu": "onPanelMenu"
+      }
+    },
+    "shortcuts": [
+      {
+        "message": "find-selected",
+        "win": "f7",
+        "mac": "f7"
+      }
+    ]
+  },
+  "editor": ">=3.0.0"
+}
